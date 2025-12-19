@@ -1,0 +1,19 @@
+{
+  "name": "dental-appointment-system",
+  "version": "1.0.0",
+  "description": "Dental web application with administrator and patient roles",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && node index.js",
+    "client": "cd client && npm run dev",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "keywords": ["dental", "appointments", "web-app"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
