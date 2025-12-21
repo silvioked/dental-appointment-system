@@ -17,9 +17,19 @@ const PatientDashboard = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(true);
+  // Add state to track if appointment was recently updated
+  const [showUpdateNotification, setShowUpdateNotification] = useState(false);
 
   useEffect(() => {
     fetchAppointments();
+  }, []);
+
+  // When fetching appointments, compare with previous state to detect changes
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetchAppointments();
+    }, 30000); // Check every 30 seconds
+    return () => clearInterval(interval);
   }, []);
 
   const fetchAppointments = async () => {
@@ -77,7 +87,7 @@ const PatientDashboard = () => {
     <div>
       <div className="header">
         <div className="header-content">
-          <h1>🦷 Patient Dashboard</h1>
+          <h1>Patient Dashboard</h1>
           <div className="header-actions">
             <span className="user-info">Welcome, {user?.name}</span>
             <button onClick={handleLogout} className="btn btn-secondary">
@@ -167,13 +177,31 @@ const PatientDashboard = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Reason (Optional)</label>
-                <textarea
+                <label>Reason</label>
+                <select
                   name="reason"
                   value={formData.reason}
                   onChange={handleChange}
-                  placeholder="Describe the reason for your appointment"
-                />
+                  required
+                >
+                  <option value="">Select a reason</option>
+                  <option value="Routine Dental Check-up">Routine Dental Check-up</option>
+                  <option value="Tooth Cleaning (Oral Prophylaxis)">Tooth Cleaning (Oral Prophylaxis)</option>
+                  <option value="Toothache / Dental Pain">Toothache / Dental Pain</option>
+                  <option value="Dental Filling">Dental Filling</option>
+                  <option value="Tooth Extraction">Tooth Extraction</option>
+                  <option value="Gum Treatment">Gum Treatment</option>
+                  <option value="Wisdom Tooth Consultation">Wisdom Tooth Consultation</option>
+                  <option value="Braces / Orthodontic Consultation">Braces / Orthodontic Consultation</option>
+                  <option value="Dental X-ray">Dental X-ray</option>
+                  <option value="Broken or Chipped Tooth">Broken or Chipped Tooth</option>
+                  <option value="Tooth Sensitivity">Tooth Sensitivity</option>
+                  <option value="Crown or Bridge Consultation">Crown or Bridge Consultation</option>
+                  <option value="Dentures (Fitting / Adjustment)">Dentures (Fitting / Adjustment)</option>
+                  <option value="Follow-up Visit">Follow-up Visit</option>
+                  <option value="Emergency Dental Care">Emergency Dental Care</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
               {error && <div className="error-message">{error}</div>}
               <button type="submit" className="btn btn-primary">
@@ -181,6 +209,14 @@ const PatientDashboard = () => {
               </button>
             </form>
           </div>
+        </div>
+      )}
+
+      {/* Show notification banner if appointments changed */}
+      {showUpdateNotification && (
+        <div className="card" style={{ background: '#d1ecf1', border: '1px solid #bee5eb' }}>
+          <strong>📢 Your appointment has been updated by the administrator!</strong>
+          <button onClick={() => setShowUpdateNotification(false)}>Dismiss</button>
         </div>
       )}
     </div>

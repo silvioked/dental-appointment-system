@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { philippineAddresses } from '../data/philippineAddresses';
 import './Login.css';
 
 const Register = () => {
@@ -10,6 +11,9 @@ const Register = () => {
     name: '',
     address: '',
     role: 'patient'
+  });
+  const [addressSelection, setAddressSelection] = useState({
+    municipality: ''
   });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -22,6 +26,24 @@ const Register = () => {
       ...formData,
       [e.target.name]: e.target.value
     });
+  };
+
+  const handleAddressChange = (value) => {
+    setAddressSelection({ municipality: value });
+    
+    // Build complete address string
+    const addressParts = [];
+    if (value) addressParts.push(value);
+    addressParts.push('Southern Leyte'); // Province is fixed
+    
+    setFormData({
+      ...formData,
+      address: addressParts.join(', ')
+    });
+  };
+
+  const getMunicipalities = () => {
+    return Object.keys(philippineAddresses['Southern Leyte'] || {});
   };
 
   const handleSubmit = async (e) => {
@@ -64,7 +86,7 @@ const Register = () => {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1>🦷 Dental Appointment System</h1>
+        <h1>Dental Appointment System</h1>
         <h2>Register</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -103,14 +125,21 @@ const Register = () => {
           </div>
           <div className="form-group">
             <label>Address</label>
-            <textarea
-              name="address"
-              value={formData.address}
-              onChange={handleChange}
+            <div style={{ marginBottom: '10px', padding: '8px', background: '#f0f0f0', borderRadius: '0.3rem', fontSize: '14px' }}>
+              <strong>Province:</strong> Southern Leyte
+            </div>
+            <select
+              value={addressSelection.municipality}
+              onChange={(e) => handleAddressChange(e.target.value)}
               required
-              placeholder="Enter your address"
-              rows="3"
-            />
+            >
+              <option value="">Select Municipality</option>
+              {getMunicipalities().map((municipality) => (
+                <option key={municipality} value={municipality}>
+                  {municipality}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="form-group">
             <label>Role</label>
@@ -130,7 +159,7 @@ const Register = () => {
             <div style={{ 
               padding: '10px', 
               background: '#fff3cd', 
-              borderRadius: '8px', 
+              borderRadius: '0.3rem', 
               marginBottom: '15px',
               fontSize: '14px',
               color: '#856404'

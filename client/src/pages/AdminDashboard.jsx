@@ -70,9 +70,10 @@ const AdminDashboard = () => {
     setSuccess('');
 
     try {
+      const { reason, ...updateData } = formData; // Exclude reason from update
       const response = await axios.put(
         `/api/appointments/${selectedAppointment.id}`,
-        formData
+        updateData
       );
       setAppointments(
         appointments.map((a) => (a.id === response.data.id ? response.data : a))
@@ -162,7 +163,7 @@ const AdminDashboard = () => {
     <div>
       <div className="header">
         <div className="header-content">
-          <h1>🦷 Administrator Dashboard</h1>
+          <h1>Administrator Dashboard</h1>
           <div className="header-actions">
             <span className="user-info">Welcome, {user?.name}</span>
             <button onClick={handleLogout} className="btn btn-secondary">
@@ -207,7 +208,7 @@ const AdminDashboard = () => {
                   right: '-5px',
                   background: '#dc3545',
                   color: 'white',
-                  borderRadius: '50%',
+                  borderRadius: '0.3rem',
                   width: '22px',
                   height: '22px',
                   display: 'flex',
@@ -311,7 +312,7 @@ const AdminDashboard = () => {
                   <div style={{ 
                     background: '#fff3cd', 
                     border: '1px solid #ffc107', 
-                    borderRadius: '8px', 
+                    borderRadius: '0.3rem', 
                     padding: '15px', 
                     marginBottom: '20px',
                     display: 'flex',
@@ -331,7 +332,7 @@ const AdminDashboard = () => {
                   <div style={{ 
                     background: '#f8d7da', 
                     border: '1px solid #dc3545', 
-                    borderRadius: '8px', 
+                    borderRadius: '0.3rem', 
                     padding: '15px', 
                     marginBottom: '20px',
                     display: 'flex',
@@ -528,12 +529,14 @@ const AdminDashboard = () => {
               </div>
               <div className="form-group">
                 <label>Reason</label>
-                <textarea
+                <select
                   name="reason"
                   value={formData.reason}
-                  onChange={handleChange}
-                  placeholder="Appointment reason"
-                />
+                  disabled
+                  style={{ background: '#f5f5f5', cursor: 'not-allowed' }}
+                >
+                  <option value={formData.reason}>{formData.reason || 'N/A'}</option>
+                </select>
               </div>
               <div className="form-group">
                 <label>Status</label>

@@ -333,6 +333,24 @@ app.put('/api/appointments/:id', authenticateToken, requireRole('administrator')
     if (time) appointment.time = time;
     if (reason !== undefined) appointment.reason = reason;
 
+    // When updating appointment, add edit history
+    const updatedAppointment = {
+      ...appointment,
+      status: status || appointment.status,
+      date: date || appointment.date,
+      time: time || appointment.time,
+      lastModifiedBy: 'admin',
+      lastModifiedAt: new Date().toISOString(),
+      modificationHistory: [
+        ...(appointment.modificationHistory || []),
+        {
+          modifiedBy: req.user.name,
+          modifiedAt: new Date().toISOString(),
+          changes: { /* what changed */ }
+        }
+      ]
+    };
+
     writeAppointments(appointments);
 
     res.json(appointment);

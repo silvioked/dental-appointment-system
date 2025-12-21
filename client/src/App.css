@@ -10,7 +10,7 @@
 
 .card {
   background: white;
-  border-radius: 12px;
+  border-radius: 0.3rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 30px;
   margin: 20px 0;
@@ -19,7 +19,7 @@
 .btn {
   padding: 12px 24px;
   border: none;
-  border-radius: 8px;
+  border-radius: 0.3rem;
   cursor: pointer;
   font-size: 16px;
   font-weight: 600;
@@ -82,7 +82,7 @@
   width: 100%;
   padding: 12px;
   border: 2px solid #e0e0e0;
-  border-radius: 8px;
+  border-radius: 0.3rem;
   font-size: 16px;
   transition: border-color 0.3s ease;
 }
@@ -136,7 +136,7 @@
 
 .badge {
   padding: 6px 12px;
-  border-radius: 20px;
+  border-radius: 0.3rem;
   font-size: 12px;
   font-weight: 600;
   display: inline-block;
@@ -203,7 +203,7 @@
 
 .modal {
   background: white;
-  border-radius: 12px;
+  border-radius: 0.3rem;
   padding: 30px;
   max-width: 500px;
   width: 90%;
